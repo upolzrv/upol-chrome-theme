@@ -2,7 +2,7 @@ const KEY = 'upolTabReadySettings';
 const fileInput = document.getElementById('wallpaperFile');
 const statusEl = document.getElementById('status');
 const dropzone = document.getElementById('popupDropzone');
-const MAX_SIZE = 20 * 1024 * 1024;
+const MAX_SIZE = 100 * 1024 * 1024;
 
 async function importWallpaper(file) {
   if (!file) return;
@@ -11,7 +11,7 @@ async function importWallpaper(file) {
     return;
   }
   if (file.size > MAX_SIZE) {
-    statusEl.textContent = 'File is larger than 20 MB. Choose a smaller file.';
+    statusEl.textContent = 'File is larger than 100 MB. Choose a smaller file.';
     return;
   }
   statusEl.textContent = 'Importing ' + file.name + '…';
