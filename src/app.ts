@@ -76,7 +76,7 @@ function renderManage(): void {
 function renderWallpapers(): void {
   $('wallGrid').innerHTML = settings.wallpapers.map(wallpaper =>
     '<div class="wallCard ' + (wallpaper.id === settings.activeWallpaper ? 'active' : '') + '" data-wall="' + wallpaper.id + '">' +
-    (wallpaper.kind === 'video' ? '<video src="' + wallpaper.src + '" muted></video>' : '<img src="' + wallpaper.src + '">') +
+    (wallpaper.kind === 'video' ? '<video src="' + wallpaper.src + '" autoplay muted loop playsinline></video>' : '<img src="' + wallpaper.src + '">') +
     '<span>' + escapeHtml(wallpaper.name) + '</span>' + (wallpaper.builtin ? '' : '<button data-remove-wall="' + wallpaper.id + '">×</button>') + '</div>'
   ).join('');
 }
@@ -92,7 +92,7 @@ async function importWallpapers(files: FileList | File[] | null): Promise<void> 
   if (!files) return;
   for (const file of Array.from(files)) {
     if (!/^(image|video)\//.test(file.type)) continue;
-    if (file.size > 20 * 1024 * 1024) { alert(file.name + ' is larger than 20 MB.'); continue; }
+    if (file.size > 100 * 1024 * 1024) { alert(file.name + ' is larger than 100 MB.'); continue; }
     const source = await new Promise<string>((resolve, reject) => {
       const reader = new FileReader();
       reader.onload = () => typeof reader.result === 'string' ? resolve(reader.result) : reject(new Error('Could not read file'));
