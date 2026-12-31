@@ -88,7 +88,7 @@ function addFavourite(): void {
   $('favName', HTMLInputElement).value = ''; $('favUrl', HTMLInputElement).value = '';
   render(); void save();
 }
-async function importWallpapers(files: FileList | null): Promise<void> {
+async function importWallpapers(files: FileList | File[] | null): Promise<void> {
   if (!files) return;
   for (const file of Array.from(files)) {
     if (!/^(image|video)\//.test(file.type)) continue;
@@ -123,7 +123,29 @@ function bind(): void {
   $('opacity', HTMLInputElement).oninput = event => { settings.opacity = Number((event.target as HTMLInputElement).value); updateOutputs(); void save(); };
   $('blur', HTMLInputElement).oninput = event => { settings.blur = Number((event.target as HTMLInputElement).value); updateOutputs(); render(); void save(); };
   $('seconds', HTMLInputElement).onchange = event => { settings.seconds = (event.target as HTMLInputElement).checked; void save(); tick(); };
-  $('wallFiles', HTMLInputElement).onchange = event => { void importWallpapers((event.target as HTMLInputElement).files); };
+  const wallpaperInput = $('wallFiles', HTMLInputElement) as HTMLInputElement;
+  const dropzone = wallpaperInput.closest<HTMLElement>('.upload');
+  wallpaperInput.onchange = event => { void importWallpapers((event.target as HTMLInputElement).files); };
+  if (dropzone) {
+    ['dragenter', 'dragover'].forEach(type => dropzone.addEventListener(type, event => {
+      event.preventDefault();
+      event.stopPropagation();
+      dropzone.classList.add('dragover');
+    }));
+    ['dragleave', 'dragend'].forEach(type => dropzone.addEventListener(type, event => {
+      event.preventDefault();
+      event.stopPropagation();
+      const related = (event as DragEvent).relatedTarget as Node | null;
+      if (!related || !dropzone.contains(related)) dropzone.classList.remove('dragover');
+    }));
+    dropzone.addEventListener('drop', event => {
+      event.preventDefault();
+      event.stopPropagation();
+      dropzone.classList.remove('dragover');
+      const files = (event as DragEvent).dataTransfer?.files;
+      if (files?.length) void importWallpapers(files);
+    });
+  }
   $('manageFavs').onclick = event => {
     const button = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-remove-fav]');
     if (!button) return;
