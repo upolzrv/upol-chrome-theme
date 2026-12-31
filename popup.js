@@ -1,0 +1,1 @@
+document.getElementById('settings').addEventListener('click',()=>chrome.tabs.create({url:'chrome://newtab'}));
