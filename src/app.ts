@@ -16,10 +16,10 @@ const defaults: Settings = {
   seconds: true
 };
 let settings: Settings = { ...defaults };
-const $ = <T extends HTMLElement = HTMLElement>(id: string): T => {
+const $ = (id: string, _type?: unknown): any => {
   const element = document.getElementById(id);
   if (!element) throw new Error(`Missing required element: #${id}`);
-  return element as T;
+  return element;
 };
 const save = (): Promise<void> => chrome.storage.local.set({ [KEY]: settings });
 const makeId = (): string => crypto.randomUUID();
