@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UPOL TAB</title><link rel="stylesheet" href="style.css"></head>
+<body><div id="wallpaper"></div><div class="shade"></div>
+<header><div class="brand">U. <span>UPOL <i>TAB</i></span></div><button id="openSettings" class="round" aria-label="Settings">⚙</button></header>
+<aside class="glass favourites"><small>FAVOURITES · お気に入り</small><div id="favourites"></div><button id="addFav" class="add">＋ ADD WEBSITE</button></aside>
+<main><small class="eyebrow">A QUIET SPACE FOR YOUR WEB · 静かな空間</small><h1>Hey, <strong id="greeting">there</strong><em>.</em></h1><p>What are we looking for today?</p>
+<form id="search" class="glass search"><span>⌕</span><input id="query" placeholder="Search the web..." autocomplete="off"><kbd>ENTER ↵</kbd></form><div class="hint">POWERED BY <span id="engineLabel">GOOGLE</span></div></main>
+<aside class="glass clock"><div id="jp" class="jp"></div><div id="time" class="time"></div><div id="date" class="date"></div><hr><small>時の流れ · TIME FLOWS</small></aside>
+<footer><span>DESIGNED FOR STILLNESS</span><span>MADE BY <b>UPOL</b> · UPOLZRV</span><button id="customize">CUSTOMIZE ↗</button></footer>
+<div id="settingsLayer" class="layer hidden"><section class="glass panel"><div class="panelHead"><div><small>PERSONALIZE YOUR SPACE</small><h2>Settings <span>設定</span></h2></div><button id="closeSettings" class="round">×</button></div><div class="scroll">
+<section><h3>PROFILE</h3><label>Your name<input id="nameInput" maxlength="30" placeholder="Your name"></label></section>
+<section><h3>SEARCH ENGINE</h3><label>Search engine<select id="engine"><option value="google">Google</option><option value="bing">Bing</option><option value="duckduckgo">DuckDuckGo</option></select></label></section>
+<section><h3>FAVOURITE WEBSITES</h3><div class="formrow"><input id="favName" placeholder="Website name"><input id="favUrl" placeholder="example.com"><button id="saveFav">＋</button></div><div id="manageFavs"></div></section>
+<section><h3>WALLPAPER STUDIO</h3><label class="upload">＋ IMPORT IMAGE / VIDEO<input id="wallFiles" type="file" accept="image/*,video/*" multiple></label><div id="wallGrid" class="wallGrid"></div><p class="muted">Imported files are stored locally in this browser (max 20 MB each).</p></section>
+<section><h3>GLASS & DISPLAY</h3><label>Transparency <output id="opacityOut"></output><input id="opacity" type="range" min="5" max="35"></label><label>Blur <output id="blurOut"></output><input id="blur" type="range" min="8" max="36"></label><label class="check"><input id="seconds" type="checkbox"> Show seconds</label></section>
+<section><h3>CHROME THEME</h3><p class="muted">UPOL TAB controls the New Tab page. To restore Chrome's original New Tab, disable this extension at chrome://extensions.</p></section></div>
+<div class="panelFoot"><small>UPOL TAB · MADE BY UPOL</small><button id="done">DONE</button></div></section></div><script src="app.js"></script></body></html>
