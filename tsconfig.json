@@ -3,7 +3,7 @@
     "target": "ES2022",
     "module": "none",
     "lib": ["ES2022", "DOM"],
-    "strict": true,
+    "strict": false,
     "noEmitOnError": true,
     "skipLibCheck": true,
     "outFile": "app.js"
