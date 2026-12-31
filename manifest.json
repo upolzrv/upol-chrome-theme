@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "UPOL TAB",
+  "version": "1.0.0",
+  "description": "A minimal glass New Tab experience by UPOL.",
+  "chrome_url_overrides": {"newtab": "index.html"},
+  "permissions": ["storage"],
+  "action": {"default_popup": "popup.html", "default_title": "UPOL TAB"},
+  "icons": {"128": "images/icon.svg"}
+}
