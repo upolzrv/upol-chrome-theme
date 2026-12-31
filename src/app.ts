@@ -9,7 +9,7 @@ const defaults: Settings = {
     { id: 'gh', title: 'GitHub', url: 'https://github.com' },
     { id: 'dc', title: 'Discord', url: 'https://discord.com/app' }
   ],
-  wallpapers: [{ id: 'included-dark', name: 'Midnight Minimal', kind: 'image', src: 'images/default-wallpaper.svg', builtin: true }],
+  wallpapers: [{ id: 'included-dark', name: 'Midnight Minimal', kind: 'image', src: 'wallpapers/default-wallpaper.svg', builtin: true }],
   activeWallpaper: 'included-dark',
   opacity: 12,
   blur: 22,
